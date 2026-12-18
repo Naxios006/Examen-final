@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.viveroraicesurbanas.controller.MainController"
+            stylesheets="@estilos.css"
+            prefWidth="920" prefHeight="560">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="16" right="18" bottom="10" left="18"/>
+            </padding>
+            <Label text="Vivero Raíces Urbanas — Gestión de Pedidos" styleClass="titulo"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código (VIV-0001) o comprador..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="190"/>
+                <Button text="Nuevo Pedido" onAction="#onNuevo" styleClass="btn-primario"/>
+                <Button text="Editar" onAction="#onEditar" styleClass="btn-secundario"/>
+                <Button text="Eliminar" onAction="#onEliminar" styleClass="btn-peligro"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox>
+            <padding>
+                <Insets top="0" right="18" bottom="10" left="18"/>
+            </padding>
+            <TableView fx:id="tablaPedidos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="150"/>
+                    <TableColumn fx:id="colComprador" text="Comprador" prefWidth="180"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="210"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                    <TableColumn fx:id="colValor" text="Valor Calculado" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="24" alignment="CENTER_LEFT" styleClass="barra-indicadores">
+            <BorderPane.margin>
+                <Insets top="0" right="18" bottom="14" left="18"/>
+            </BorderPane.margin>
+            <Label fx:id="lblCantidadTotal" text="Pedidos mostrados: 0" styleClass="indicador-valor"/>
+            <Label fx:id="lblSumaTotal" text="Suma valor total: $0" styleClass="indicador-valor"/>
+        </HBox>
+    </bottom>
+</BorderPane>
